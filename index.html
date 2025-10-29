@@ -13,10 +13,73 @@
         }
         
         body {
-            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
             color: #333;
             line-height: 1.6;
             padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        /* Animated background */
+        .background-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+        
+        .floating-hearts {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .heart {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            background: rgba(255, 105, 180, 0.2);
+            transform: rotate(45deg);
+            animation: float 15s infinite linear;
+        }
+        
+        .heart:before, .heart:after {
+            content: '';
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            background: inherit;
+            border-radius: 50%;
+        }
+        
+        .heart:before {
+            top: -15px;
+            left: 0;
+        }
+        
+        .heart:after {
+            top: 0;
+            left: -15px;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(45deg) scale(0.5);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.4;
+            }
+            90% {
+                opacity: 0.2;
+            }
+            100% {
+                transform: translateY(-100px) rotate(45deg) scale(1.2);
+                opacity: 0;
+            }
         }
         
         .book-container {
@@ -47,6 +110,26 @@
             bottom: 0;
             background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,255,255,0.1)"/></svg>');
             background-size: cover;
+        }
+        
+        .author-name {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+            font-family: 'Playfair Display', serif;
+            letter-spacing: 3px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .author-name::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 10%;
+            width: 80%;
+            height: 2px;
+            background: rgba(255, 255, 255, 0.7);
         }
         
         .book-title {
@@ -126,6 +209,25 @@
             line-height: 1.8;
         }
         
+        .pickup-line {
+            background: rgba(255, 255, 255, 0.7);
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 5px solid;
+            font-style: italic;
+            position: relative;
+        }
+        
+        .pickup-line::before {
+            content: '"';
+            font-size: 3rem;
+            position: absolute;
+            top: -10px;
+            left: 10px;
+            opacity: 0.3;
+        }
+        
         /* Color definitions for each part */
         .part-1 {
             background-color: #E6E6FA; /* Lavender */
@@ -192,6 +294,38 @@
             background-color: #B8860B;
         }
         
+        .part-9 {
+            background-color: #DDA0DD; /* Plum */
+        }
+        
+        .part-9::before {
+            background-color: #8B008B;
+        }
+        
+        .part-10 {
+            background-color: #F0E68C; /* Khaki */
+        }
+        
+        .part-10::before {
+            background-color: #BDB76B;
+        }
+        
+        .part-11 {
+            background-color: #E0FFFF; /* Light Cyan */
+        }
+        
+        .part-11::before {
+            background-color: #20B2AA;
+        }
+        
+        .part-12 {
+            background-color: #FFF0F5; /* Lavender Blush */
+        }
+        
+        .part-12::before {
+            background-color: #DB7093;
+        }
+        
         .acknowledgements {
             padding: 50px 40px;
             background: linear-gradient(135deg, #fdfcfb 0%, #e2d1c3 100%);
@@ -233,6 +367,10 @@
                 font-size: 2.5rem;
             }
             
+            .author-name {
+                font-size: 1.4rem;
+            }
+            
             .part {
                 padding: 30px 20px;
             }
@@ -244,8 +382,13 @@
     </style>
 </head>
 <body>
+    <div class="background-animation">
+        <div class="floating-hearts" id="hearts-container"></div>
+    </div>
+    
     <div class="book-container">
         <div class="book-cover">
+            <div class="author-name">Alexandra Rivers</div>
             <h1 class="book-title">The Palette of Maybe</h1>
             <p class="book-subtitle">A story written in the colors of the heart</p>
             <div class="cover-design">
@@ -259,6 +402,9 @@
             <div class="part-content">
                 Elara's world was painted in shades of lavender. The soft hue of twilight that filtered through the window of her small bookbinding shop, "The Gilded Quill," matched the quiet rhythm of her heart. In this sanctuary of scented paper and aged leather, she found comfort in the predictable, in the gentle whisper of pages turning. Yet, in the deepest hours of the night, when the lavender sky darkened to indigo, a soft loneliness would wrap around her, as delicate and persistent as the fragrance of the flowers themselves.
             </div>
+            <div class="pickup-line" style="border-left-color: #9370DB;">
+                Are you made of lavender? Because every time I'm near you, I feel completely at peace.
+            </div>
         </div>
         
         <div class="part part-2">
@@ -266,6 +412,9 @@
             <div class="part-color">The colour of sudden, brilliant light</div>
             <div class="part-content">
                 Leo exploded into her life like a burst of sunflower yellow. It was literal, of course—he rounded the corner with a canvas too wide for the sidewalk, sending a cascade of her carefully stacked books flying. His apology was a flurry of gestures, but it was his smile that disarmed her completely. It was the kind of smile that seemed to generate its own light, warming the cool lavender tones of her existence until they began to glow with hints of gold.
+            </div>
+            <div class="pickup-line" style="border-left-color: #FF8C00;">
+                Are you the sun? Because you light up my world like nobody else.
             </div>
         </div>
         
@@ -275,6 +424,9 @@
             <div class="part-content">
                 Their first proper conversation was painted in robin's egg blue—the color of a clear spring sky after a long winter. He came to her shop to have a battered sketchbook repaired, and as she worked, they talked. They discovered shared loves: the crispness of new paper, the sound of rain on a tin roof, the mystery of old maps with their faded ink. The air between them felt fresh and clean, filled with the promise of something new and wonderful beginning.
             </div>
+            <div class="pickup-line" style="border-left-color: #1E90FF;">
+                Is your name Google? Because you have everything I've been searching for.
+            </div>
         </div>
         
         <div class="part part-4">
@@ -282,6 +434,9 @@
             <div class="part-color">The colour of a first flutter</div>
             <div class="part-content">
                 The first time their hands accidentally brushed, a blush pink warmth spread across Elara's cheeks. Their walks in the park, their shared laughter over coffee, the way he said her name—it all carried this soft, rosy hue. It was the color of secret smiles exchanged across a room, of a heart learning to beat to a new, more joyful rhythm. It was tender and sweet, the delicate beginning of something truly special.
+            </div>
+            <div class="pickup-line" style="border-left-color: #FF69B4;">
+                Do you have a map? I keep getting lost in your eyes.
             </div>
         </div>
         
@@ -291,6 +446,9 @@
             <div class="part-content">
                 As spring turned to summer, their relationship deepened into the steady, nurturing shade of sage green. Leo showed Elara his sun-drenched studio, a chaotic jungle of paints and dreams. In return, she taught him the patient art of bookbinding. They shared stories—the painful ones and the joyful ones—and in the listening, they planted seeds of trust that grew strong roots. It was a peaceful, growing time, where being together felt as natural as breathing.
             </div>
+            <div class="pickup-line" style="border-left-color: #228B22;">
+                Are you a magician? Because whenever I look at you, everyone else disappears.
+            </div>
         </div>
         
         <div class="part part-6">
@@ -298,6 +456,9 @@
             <div class="part-color">The colour of soft vulnerability</div>
             <div class="part-content">
                 The first misunderstanding came, as it often does, from a careless word. Elara retreated, the soft peach of her heart feeling bruised and fragile. But Leo didn't storm or demand. He met her silence with a patience as soft as the fruit itself. He showed her that vulnerability could be a strength, and that an apology didn't always need words—sometimes it was simply shown in staying, in understanding, in the gentle courage of not walking away.
+            </div>
+            <div class="pickup-line" style="border-left-color: #FFA07A;">
+                If you were a vegetable, you'd be a cute-cumber.
             </div>
         </div>
         
@@ -307,6 +468,9 @@
             <div class="part-content">
                 The sky opened up in a sudden summer downpour, and they ran for cover under the narrow awning of a closed shop. Huddled together, the world reduced to the sound of rain and the space between their heartbeats, he whispered her name. When she turned, the air was charged, painted in brilliant, brave crimson. Their first kiss was not gentle, but passionate—a confession of everything that had been growing between them, finally given voice in the language of touch.
             </div>
+            <div class="pickup-line" style="border-left-color: #8B0000; color: white;">
+                Do you believe in love at first sight, or should I walk by again?
+            </div>
         </div>
         
         <div class="part part-8">
@@ -314,6 +478,54 @@
             <div class="part-color">The colour of something precious and real</div>
             <div class="part-content">
                 In the end, their story wasn't defined by a single color, but by all of them blended together into a radiant, shimmering gold. At a gathering in the park he had transformed with his art, surrounded by friends and the fading light of day, Elara looked at Leo and saw their entire journey. The quiet lavenders, the brilliant yellows, the peaceful greens, and the passionate crimsons—they had all merged to create this moment, this golden hour of their lives, promising a thousand more sunrises to come.
+            </div>
+            <div class="pickup-line" style="border-left-color: #B8860B;">
+                Are you a camera? Because every time I look at you, I smile.
+            </div>
+        </div>
+        
+        <!-- New parts with pickup lines -->
+        <div class="part part-9">
+            <h2 class="part-title">Part 9: Plum</h2>
+            <div class="part-color">The colour of deep connection</div>
+            <div class="part-content">
+                As autumn arrived, their relationship deepened into the rich, complex hue of plum. They began sharing their deepest fears and wildest dreams, discovering layers to each other that had previously been hidden. Elara learned about Leo's childhood spent in his grandmother's garden, where he first fell in love with color. Leo discovered Elara's secret passion for poetry, written in the margins of her favorite books. Their connection grew richer and more profound with each shared secret.
+            </div>
+            <div class="pickup-line" style="border-left-color: #8B008B;">
+                Is your name Wi-fi? Because I'm really feeling a connection.
+            </div>
+        </div>
+        
+        <div class="part part-10">
+            <h2 class="part-title">Part 10: Khaki</h2>
+            <div class="part-color">The colour of comfortable familiarity</div>
+            <div class="part-content">
+                Winter brought with it the warm, earthy tones of khaki—the color of comfortable routines and shared silences. Saturday mornings found them at the farmer's market, hands brushing as they selected vegetables for soup. Evenings were spent reading side by side, the only sound the turning of pages and the crackle of the fireplace. They had reached that beautiful stage where being together required no performance, no pretense—just the simple, grounding comfort of presence.
+            </div>
+            <div class="pickup-line" style="border-left-color: #BDB76B;">
+                Are you a time traveler? Because I can see you in my future.
+            </div>
+        </div>
+        
+        <div class="part part-11">
+            <h2 class="part-title">Part 11: Light Cyan</h2>
+            <div class="part-color">The colour of clarity and understanding</div>
+            <div class="part-content">
+                A misunderstanding about an old photograph threatened to cast shadows over their relationship, but instead brought the clear, clarifying light of cyan. In the space of a difficult conversation, they learned to listen not just to words, but to the spaces between them. They discovered that love wasn't about perfection, but about choosing to understand even when it was hard. The air felt clearer afterward, as if a storm had washed everything clean.
+            </div>
+            <div class="pickup-line" style="border-left-color: #20B2AA;">
+                Do you have a sunburn, or are you always this hot?
+            </div>
+        </div>
+        
+        <div class="part part-12">
+            <h2 class="part-title">Part 12: Lavender Blush</h2>
+            <div class="part-color">The colour of gentle promises</div>
+            <div class="part-content">
+                On a crisp evening with the sky painted in shades of rose and gold, Leo brought Elara to the very spot where they had first collided. There, surrounded by the familiar scent of books and the distant sound of city life, he didn't ask a question but made a promise. A promise of mornings together, of growing old surrounded by colors they would discover together, of a love that would continue to evolve like the most beautiful of palettes. And in her quiet "yes," Elara knew that every color of their story had led to this perfect moment.
+            </div>
+            <div class="pickup-line" style="border-left-color: #DB7093;">
+                If you were a triangle, you'd be acute one.
             </div>
         </div>
         
@@ -323,14 +535,41 @@
                 <p>To my first reader, my constant supporter, and the one who believed in Elara and Leo before they were even fully formed—thank you for seeing the potential in these characters and this world when they were just whispers of an idea.</p>
                 
                 <div class="special-thanks">
-                    <p>And a special, whimsical thanks to the two muses who lingered in the periphery of this dream:</p>
-                    <p><strong>To Casper xd,</strong> for the ethereal inspiration that floated through these pages when I needed it most. Your invisible touch made the magic feel real and helped shape the more delicate moments of this story.</p>
-                    <p><strong>To Mr. Smile,</strong> for the constant, unwavering joy. You were the sunflower in my periphery, reminding me that the heart of this story was, and always will be, a happy one. Your spirit infused Leo's character with an authenticity that made him leap off the page.</p>
+                    <p>And a special, heartfelt thanks to all the readers who have allowed these characters into their hearts. Your messages and stories about how Elara and Leo's journey resonated with you have been the greatest reward of this writing process.</p>
                 </div>
                 
-                <p class="signature">With all my heart,<br>The Author</p>
+                <p class="signature">With all my heart,<br>Alexandra Rivers</p>
             </div>
         </div>
     </div>
+
+    <script>
+        // Create floating hearts animation
+        document.addEventListener('DOMContentLoaded', function() {
+            const heartsContainer = document.getElementById('hearts-container');
+            const colors = ['#FFB6C1', '#FF69B4', '#DC143C', '#FFD700', '#9370DB', '#87CEEB'];
+            
+            for (let i = 0; i < 25; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                
+                // Random properties
+                const size = Math.random() * 20 + 10;
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                const left = Math.random() * 100;
+                const delay = Math.random() * 15;
+                const duration = Math.random() * 10 + 15;
+                
+                heart.style.width = `${size}px`;
+                heart.style.height = `${size}px`;
+                heart.style.background = color;
+                heart.style.left = `${left}vw`;
+                heart.style.animationDelay = `${delay}s`;
+                heart.style.animationDuration = `${duration}s`;
+                
+                heartsContainer.appendChild(heart);
+            }
+        });
+    </script>
 </body>
 </html>
