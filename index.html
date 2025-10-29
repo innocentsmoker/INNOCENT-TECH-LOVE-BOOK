@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Palette of Maybe - A Romance Novel</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Georgia', serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        .book-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .book-cover {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 60px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .book-cover::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,255,255,0.1)"/></svg>');
+            background-size: cover;
+        }
+        
+        .book-title {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .book-subtitle {
+            font-size: 1.4rem;
+            font-style: italic;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+        
+        .cover-design {
+            height: 200px;
+            margin: 30px auto;
+            width: 80%;
+            background: linear-gradient(45deg, #ff9a9e, #fad0c4, #fad0c4, #a1c4fd);
+            border-radius: 10px;
+            position: relative;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .silhouette {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 150px;
+            background: 
+                url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 100"><path d="M40,90 C60,70 80,85 100,70 C120,55 140,70 160,50" stroke="rgba(0,0,0,0.7)" stroke-width="8" fill="none" stroke-linecap="round"/><circle cx="70" cy="30" r="15" fill="rgba(0,0,0,0.7)"/><circle cx="130" cy="30" r="15" fill="rgba(0,0,0,0.7)"/></svg>') no-repeat center bottom;
+        }
+        
+        .part {
+            padding: 50px 40px;
+            margin: 20px 0;
+            border-radius: 10px;
+            color: #333;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+        
+        .part:hover {
+            transform: translateY(-5px);
+        }
+        
+        .part::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 10px;
+            height: 100%;
+        }
+        
+        .part-title {
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .part-color {
+            font-weight: bold;
+            font-style: italic;
+            margin-bottom: 20px;
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.7);
+        }
+        
+        .part-content {
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+        
+        /* Color definitions for each part */
+        .part-1 {
+            background-color: #E6E6FA; /* Lavender */
+        }
+        
+        .part-1::before {
+            background-color: #9370DB;
+        }
+        
+        .part-2 {
+            background-color: #FFD700; /* Sunflower Yellow */
+        }
+        
+        .part-2::before {
+            background-color: #FF8C00;
+        }
+        
+        .part-3 {
+            background-color: #87CEEB; /* Robin's Egg Blue */
+        }
+        
+        .part-3::before {
+            background-color: #1E90FF;
+        }
+        
+        .part-4 {
+            background-color: #FFB6C1; /* Blush Pink */
+        }
+        
+        .part-4::before {
+            background-color: #FF69B4;
+        }
+        
+        .part-5 {
+            background-color: #98FB98; /* Sage Green */
+        }
+        
+        .part-5::before {
+            background-color: #228B22;
+        }
+        
+        .part-6 {
+            background-color: #FFDAB9; /* Peach */
+        }
+        
+        .part-6::before {
+            background-color: #FFA07A;
+        }
+        
+        .part-7 {
+            background-color: #DC143C; /* Crimson */
+            color: white;
+        }
+        
+        .part-7::before {
+            background-color: #8B0000;
+        }
+        
+        .part-8 {
+            background-color: #FFD700; /* Gold */
+        }
+        
+        .part-8::before {
+            background-color: #B8860B;
+        }
+        
+        .acknowledgements {
+            padding: 50px 40px;
+            background: linear-gradient(135deg, #fdfcfb 0%, #e2d1c3 100%);
+            border-top: 1px solid #e2d1c3;
+        }
+        
+        .ack-title {
+            font-size: 2rem;
+            margin-bottom: 30px;
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            color: #5D4037;
+        }
+        
+        .ack-content {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+        
+        .special-thanks {
+            background: rgba(255, 255, 255, 0.7);
+            padding: 25px;
+            border-radius: 10px;
+            margin-top: 20px;
+            border-left: 5px solid #764ba2;
+        }
+        
+        .signature {
+            text-align: right;
+            margin-top: 40px;
+            font-style: italic;
+            font-size: 1.2rem;
+            color: #5D4037;
+        }
+        
+        @media (max-width: 768px) {
+            .book-title {
+                font-size: 2.5rem;
+            }
+            
+            .part {
+                padding: 30px 20px;
+            }
+            
+            .part-title {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="book-container">
+        <div class="book-cover">
+            <h1 class="book-title">The Palette of Maybe</h1>
+            <p class="book-subtitle">A story written in the colors of the heart</p>
+            <div class="cover-design">
+                <div class="silhouette"></div>
+            </div>
+        </div>
+        
+        <div class="part part-1">
+            <h2 class="part-title">Part 1: Lavender</h2>
+            <div class="part-color">The colour of twilight and quiet moments</div>
+            <div class="part-content">
+                Elara's world was painted in shades of lavender. The soft hue of twilight that filtered through the window of her small bookbinding shop, "The Gilded Quill," matched the quiet rhythm of her heart. In this sanctuary of scented paper and aged leather, she found comfort in the predictable, in the gentle whisper of pages turning. Yet, in the deepest hours of the night, when the lavender sky darkened to indigo, a soft loneliness would wrap around her, as delicate and persistent as the fragrance of the flowers themselves.
+            </div>
+        </div>
+        
+        <div class="part part-2">
+            <h2 class="part-title">Part 2: Sunflower Yellow</h2>
+            <div class="part-color">The colour of sudden, brilliant light</div>
+            <div class="part-content">
+                Leo exploded into her life like a burst of sunflower yellow. It was literal, of course—he rounded the corner with a canvas too wide for the sidewalk, sending a cascade of her carefully stacked books flying. His apology was a flurry of gestures, but it was his smile that disarmed her completely. It was the kind of smile that seemed to generate its own light, warming the cool lavender tones of her existence until they began to glow with hints of gold.
+            </div>
+        </div>
+        
+        <div class="part part-3">
+            <h2 class="part-title">Part 3: Robin's Egg Blue</h2>
+            <div class="part-color">The colour of new beginnings</div>
+            <div class="part-content">
+                Their first proper conversation was painted in robin's egg blue—the color of a clear spring sky after a long winter. He came to her shop to have a battered sketchbook repaired, and as she worked, they talked. They discovered shared loves: the crispness of new paper, the sound of rain on a tin roof, the mystery of old maps with their faded ink. The air between them felt fresh and clean, filled with the promise of something new and wonderful beginning.
+            </div>
+        </div>
+        
+        <div class="part part-4">
+            <h2 class="part-title">Part 4: Blush Pink</h2>
+            <div class="part-color">The colour of a first flutter</div>
+            <div class="part-content">
+                The first time their hands accidentally brushed, a blush pink warmth spread across Elara's cheeks. Their walks in the park, their shared laughter over coffee, the way he said her name—it all carried this soft, rosy hue. It was the color of secret smiles exchanged across a room, of a heart learning to beat to a new, more joyful rhythm. It was tender and sweet, the delicate beginning of something truly special.
+            </div>
+        </div>
+        
+        <div class="part part-5">
+            <h2 class="part-title">Part 5: Sage Green</h2>
+            <div class="part-color">The colour of growth and peace</div>
+            <div class="part-content">
+                As spring turned to summer, their relationship deepened into the steady, nurturing shade of sage green. Leo showed Elara his sun-drenched studio, a chaotic jungle of paints and dreams. In return, she taught him the patient art of bookbinding. They shared stories—the painful ones and the joyful ones—and in the listening, they planted seeds of trust that grew strong roots. It was a peaceful, growing time, where being together felt as natural as breathing.
+            </div>
+        </div>
+        
+        <div class="part part-6">
+            <h2 class="part-title">Part 6: Peach</h2>
+            <div class="part-color">The colour of soft vulnerability</div>
+            <div class="part-content">
+                The first misunderstanding came, as it often does, from a careless word. Elara retreated, the soft peach of her heart feeling bruised and fragile. But Leo didn't storm or demand. He met her silence with a patience as soft as the fruit itself. He showed her that vulnerability could be a strength, and that an apology didn't always need words—sometimes it was simply shown in staying, in understanding, in the gentle courage of not walking away.
+            </div>
+        </div>
+        
+        <div class="part part-7">
+            <h2 class="part-title">Part 7: Crimson</h2>
+            <div class="part-color">The colour of passion and confession</div>
+            <div class="part-content">
+                The sky opened up in a sudden summer downpour, and they ran for cover under the narrow awning of a closed shop. Huddled together, the world reduced to the sound of rain and the space between their heartbeats, he whispered her name. When she turned, the air was charged, painted in brilliant, brave crimson. Their first kiss was not gentle, but passionate—a confession of everything that had been growing between them, finally given voice in the language of touch.
+            </div>
+        </div>
+        
+        <div class="part part-8">
+            <h2 class="part-title">Part 8: Gold</h2>
+            <div class="part-color">The colour of something precious and real</div>
+            <div class="part-content">
+                In the end, their story wasn't defined by a single color, but by all of them blended together into a radiant, shimmering gold. At a gathering in the park he had transformed with his art, surrounded by friends and the fading light of day, Elara looked at Leo and saw their entire journey. The quiet lavenders, the brilliant yellows, the peaceful greens, and the passionate crimsons—they had all merged to create this moment, this golden hour of their lives, promising a thousand more sunrises to come.
+            </div>
+        </div>
+        
+        <div class="acknowledgements">
+            <h2 class="ack-title">Acknowledgements</h2>
+            <div class="ack-content">
+                <p>To my first reader, my constant supporter, and the one who believed in Elara and Leo before they were even fully formed—thank you for seeing the potential in these characters and this world when they were just whispers of an idea.</p>
+                
+                <div class="special-thanks">
+                    <p>And a special, whimsical thanks to the two muses who lingered in the periphery of this dream:</p>
+                    <p><strong>To Casper xd,</strong> for the ethereal inspiration that floated through these pages when I needed it most. Your invisible touch made the magic feel real and helped shape the more delicate moments of this story.</p>
+                    <p><strong>To Mr. Smile,</strong> for the constant, unwavering joy. You were the sunflower in my periphery, reminding me that the heart of this story was, and always will be, a happy one. Your spirit infused Leo's character with an authenticity that made him leap off the page.</p>
+                </div>
+                
+                <p class="signature">With all my heart,<br>The Author</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
