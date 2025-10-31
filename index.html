@@ -3,572 +3,2181 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The Palette of Maybe - A Romance Novel</title>
+    <title>BetPro Kenya - Sponsored by TEAM EXPLORE | Ultimate Betting Platform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Georgia', serif;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
-        
+
+        :root {
+            --primary: #2ecc71; /* Green */
+            --primary-dark: #27ae60;
+            --secondary: #e74c3c; /* Red */
+            --accent: #f39c12; /* Gold */
+            --dark: #2c3e50;
+            --light: #ecf0f1;
+            --gray: #95a5a6;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --explore-blue: #3498db; /* Blue */
+            --pink: #e84393; /* Pink */
+        }
+
         body {
-            color: #333;
-            line-height: 1.6;
-            padding: 20px;
-            position: relative;
-            overflow-x: hidden;
+            background: linear-gradient(135deg, #1a2a6c, #2c3e50);
+            color: var(--light);
+            min-height: 100vh;
         }
-        
-        /* Animated background */
-        .background-animation {
+
+        /* Payment Banner - Blue */
+        .payment-banner {
+            background: linear-gradient(90deg, var(--explore-blue), #2980b9);
+            padding: 10px 0;
+            text-align: center;
+            font-weight: bold;
+            position: sticky;
+            top: 0;
+            z-index: 101;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .payment-banner a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.1rem;
+        }
+
+        .copy-number {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 5px 10px;
+            border-radius: 5px;
+            margin-left: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .copy-number:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        /* Header Styles - Dark Blue */
+        header {
+            background: var(--dark);
+            padding: 15px 0;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 40px;
+            z-index: 100;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            font-size: 2rem;
+            color: var(--primary);
+        }
+
+        .logo-text {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .sponsor-badge {
+            background: var(--explore-blue);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+            padding: 8px 15px;
+            border-radius: 5px;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .user-actions {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-explore {
+            background: var(--explore-blue);
+            color: white;
+        }
+
+        .btn-explore:hover {
+            background: #2980b9;
+            transform: translateY(-2px);
+        }
+
+        .balance {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 8px 15px;
+            border-radius: 5px;
+            font-weight: 600;
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 30px 0;
+        }
+
+        /* Banner - Blue */
+        .banner {
+            background: linear-gradient(135deg, var(--explore-blue), #2980b9);
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .banner::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,255,255,0.1)"/></svg>');
+            background-size: cover;
+        }
+
+        .banner h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        .banner p {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            opacity: 0.9;
+            position: relative;
+        }
+
+        /* Signature Section */
+        .signature-section {
+            text-align: center;
+            margin: 20px 0;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .signature {
+            font-family: 'Brush Script MT', cursive;
+            font-size: 2.5rem;
+            background: linear-gradient(90deg, #ff6b6b, #feca57, #48dbfb, #ff9ff3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from {
+                text-shadow: 0 0 5px rgba(255, 255, 255, 0.3);
+            }
+            to {
+                text-shadow: 0 0 15px rgba(255, 255, 255, 0.6), 0 0 20px rgba(255, 255, 255, 0.4);
+            }
+        }
+
+        .signature-subtitle {
+            font-size: 1rem;
+            color: var(--gray);
+            margin-top: 5px;
+        }
+
+        /* Games Navigation - Green */
+        .games-nav {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            overflow-x: auto;
+            padding: 10px 0;
+        }
+
+        .game-tab {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 12px 25px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .game-tab.active, .game-tab:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Player Profile Section - Pink */
+        .profile-section {
+            background: rgba(231, 67, 147, 0.1);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(231, 67, 147, 0.3);
+        }
+
+        .profile-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .profile-title {
+            font-size: 1.5rem;
+            color: var(--pink);
+        }
+
+        .profile-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .profile-info, .deposit-section, .withdrawal-section {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            padding: 20px;
+        }
+
+        .profile-info h3, .deposit-section h3, .withdrawal-section h3 {
+            margin-bottom: 15px;
+            color: var(--accent);
+        }
+
+        .info-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .deposit-methods {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .deposit-method {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .deposit-method:hover {
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .deposit-method.active {
+            background: var(--primary);
+        }
+
+        .deposit-amounts {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .amount-option {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 12px;
+            border-radius: 5px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .amount-option:hover, .amount-option.active {
+            background: var(--primary);
+        }
+
+        .deposit-pitch {
+            background: rgba(243, 156, 18, 0.2);
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .deposit-pitch h4 {
+            color: var(--accent);
+            margin-bottom: 10px;
+        }
+
+        /* Automatic Deposit Section */
+        .auto-deposit-section {
+            background: rgba(52, 152, 219, 0.1);
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        .auto-deposit-section h3 {
+            margin-bottom: 15px;
+            color: var(--explore-blue);
+        }
+
+        /* Aviator Game - Red */
+        .aviator-game {
+            background: rgba(231, 76, 60, 0.1);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 40px;
+            text-align: center;
+            border: 2px solid var(--secondary);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .aviator-title {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: var(--secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .spribe-badge {
+            background: #ff6b00;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .aviator-container {
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            min-height: 250px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .aviator-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            opacity: 0.3;
+        }
+
+        .cloud {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 50%;
+            animation: float linear infinite;
+        }
+
+        .cloud-1 {
+            width: 60px;
+            height: 30px;
+            top: 20%;
+            left: 10%;
+            animation-duration: 30s;
+        }
+
+        .cloud-2 {
+            width: 80px;
+            height: 40px;
+            top: 40%;
+            left: 30%;
+            animation-duration: 40s;
+        }
+
+        .cloud-3 {
+            width: 50px;
+            height: 25px;
+            top: 60%;
+            left: 60%;
+            animation-duration: 35s;
+        }
+
+        @keyframes float {
+            0% { transform: translateX(-100px); }
+            100% { transform: translateX(calc(100vw + 100px)); }
+        }
+
+        .rocket {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            transition: all 0.5s ease-out;
+            z-index: 2;
+            position: relative;
+            color: #ff0000; /* Red rocket */
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            transform: rotate(45deg);
+        }
+
+        .money-bag {
+            position: absolute;
+            font-size: 2rem;
+            top: 0;
+            opacity: 0;
+            transition: all 0.5s;
+            z-index: 3;
+        }
+
+        .multiplier {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 20px;
+            z-index: 2;
+        }
+
+        .aviator-controls {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .bet-options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .bet-option {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 12px;
+            border-radius: 5px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .bet-option:hover, .bet-option.active {
+            background: var(--primary);
+        }
+
+        .bet-history {
+            margin-top: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            padding: 15px;
+            max-height: 150px;
+            overflow-y: auto;
+        }
+
+        .bet-history-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 5px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .other-players {
+            margin-top: 15px;
+            background: rgba(52, 152, 219, 0.2);
+            border-radius: 8px;
+            padding: 10px;
+            font-size: 0.9rem;
+        }
+
+        /* Auto Controls */
+        .auto-controls {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+
+        .auto-control {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .auto-control.active {
+            background: var(--primary);
+        }
+
+        /* Virtual Games Section - Gold */
+        .virtual-games {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .virtual-game-card {
+            background: rgba(243, 156, 18, 0.1);
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(243, 156, 18, 0.3);
+        }
+
+        .virtual-game-card:hover {
+            transform: translateY(-5px);
+            background: rgba(243, 156, 18, 0.2);
+        }
+
+        .virtual-game-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: var(--accent);
+        }
+
+        .virtual-game-title {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        .game-lives {
+            display: flex;
+            justify-content: center;
+            gap: 5px;
+            margin-top: 10px;
+        }
+
+        .life {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--primary);
+        }
+
+        .life.lost {
+            background: var(--secondary);
+        }
+
+        /* Bet Slip - Green */
+        .bet-slip {
+            background: rgba(46, 204, 113, 0.1);
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 140px;
+            border: 1px solid rgba(46, 204, 113, 0.3);
+        }
+
+        .bet-slip-title {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            text-align: center;
+            color: var(--primary);
+        }
+
+        .bet-slip-content {
+            min-height: 200px;
+            margin-bottom: 20px;
+        }
+
+        .empty-slip {
+            text-align: center;
+            color: var(--gray);
+            padding: 40px 0;
+        }
+
+        .stake-input {
+            width: 100%;
+            padding: 12px;
+            border-radius: 5px;
+            border: 1px solid var(--gray);
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            margin-bottom: 15px;
+        }
+
+        .potential-win {
+            background: rgba(46, 204, 113, 0.2);
+            padding: 15px;
+            border-radius: 5px;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .potential-win span {
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        /* Modals */
+        .modal {
+            display: none;
             position: fixed;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
-            z-index: -1;
-            overflow: hidden;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
         }
-        
-        .floating-hearts {
-            position: absolute;
-            width: 100%;
-            height: 100%;
-        }
-        
-        .heart {
-            position: absolute;
-            width: 30px;
-            height: 30px;
-            background: rgba(255, 105, 180, 0.2);
-            transform: rotate(45deg);
-            animation: float 15s infinite linear;
-        }
-        
-        .heart:before, .heart:after {
-            content: '';
-            position: absolute;
-            width: 30px;
-            height: 30px;
-            background: inherit;
-            border-radius: 50%;
-        }
-        
-        .heart:before {
-            top: -15px;
-            left: 0;
-        }
-        
-        .heart:after {
-            top: 0;
-            left: -15px;
-        }
-        
-        @keyframes float {
-            0% {
-                transform: translateY(100vh) rotate(45deg) scale(0.5);
-                opacity: 0;
-            }
-            10% {
-                opacity: 0.4;
-            }
-            90% {
-                opacity: 0.2;
-            }
-            100% {
-                transform: translateY(-100px) rotate(45deg) scale(1.2);
-                opacity: 0;
-            }
-        }
-        
-        .book-container {
-            max-width: 900px;
-            margin: 0 auto;
-            background: white;
+
+        .modal-content {
+            background: var(--dark);
             border-radius: 15px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-            overflow: hidden;
-            position: relative;
+            padding: 30px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: var(--shadow);
         }
-        
-        .book-cover {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 60px 40px;
-            text-align: center;
-            position: relative;
-            overflow: hidden;
-        }
-        
-        .book-cover::before {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,255,255,0.1)"/></svg>');
-            background-size: cover;
-        }
-        
-        .author-name {
-            font-size: 1.8rem;
-            margin-bottom: 10px;
-            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
-            font-family: 'Playfair Display', serif;
-            letter-spacing: 3px;
-            position: relative;
-            display: inline-block;
-        }
-        
-        .author-name::after {
-            content: '';
-            position: absolute;
-            bottom: -5px;
-            left: 10%;
-            width: 80%;
-            height: 2px;
-            background: rgba(255, 255, 255, 0.7);
-        }
-        
-        .book-title {
-            font-size: 3.5rem;
-            margin-bottom: 15px;
-            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
-            font-family: 'Playfair Display', serif;
-        }
-        
-        .book-subtitle {
-            font-size: 1.4rem;
-            font-style: italic;
-            margin-bottom: 30px;
-            opacity: 0.9;
-        }
-        
-        .cover-design {
-            height: 200px;
-            margin: 30px auto;
-            width: 80%;
-            background: linear-gradient(45deg, #ff9a9e, #fad0c4, #fad0c4, #a1c4fd);
-            border-radius: 10px;
-            position: relative;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
-        }
-        
-        .silhouette {
-            position: absolute;
-            bottom: 0;
-            width: 100%;
-            height: 150px;
-            background: 
-                url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 100"><path d="M40,90 C60,70 80,85 100,70 C120,55 140,70 160,50" stroke="rgba(0,0,0,0.7)" stroke-width="8" fill="none" stroke-linecap="round"/><circle cx="70" cy="30" r="15" fill="rgba(0,0,0,0.7)"/><circle cx="130" cy="30" r="15" fill="rgba(0,0,0,0.7)"/></svg>') no-repeat center bottom;
-        }
-        
-        .part {
-            padding: 50px 40px;
-            margin: 20px 0;
-            border-radius: 10px;
-            color: #333;
-            position: relative;
-            overflow: hidden;
-            transition: transform 0.3s ease;
-        }
-        
-        .part:hover {
-            transform: translateY(-5px);
-        }
-        
-        .part::before {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 10px;
-            height: 100%;
-        }
-        
-        .part-title {
-            font-size: 2.2rem;
-            margin-bottom: 15px;
-            font-family: 'Playfair Display', serif;
-        }
-        
-        .part-color {
-            font-weight: bold;
-            font-style: italic;
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
             margin-bottom: 20px;
-            display: inline-block;
-            padding: 5px 15px;
-            border-radius: 20px;
-            background: rgba(255, 255, 255, 0.7);
         }
-        
-        .part-content {
-            font-size: 1.1rem;
-            line-height: 1.8;
+
+        .modal-title {
+            font-size: 1.5rem;
+            color: var(--primary);
         }
-        
-        .pickup-line {
-            background: rgba(255, 255, 255, 0.7);
-            padding: 15px;
-            border-radius: 10px;
-            margin: 20px 0;
-            border-left: 5px solid;
-            font-style: italic;
-            position: relative;
+
+        .close-modal {
+            background: none;
+            border: none;
+            color: var(--light);
+            font-size: 1.5rem;
+            cursor: pointer;
         }
-        
-        .pickup-line::before {
-            content: '"';
-            font-size: 3rem;
-            position: absolute;
-            top: -10px;
-            left: 10px;
-            opacity: 0.3;
+
+        .form-group {
+            margin-bottom: 20px;
         }
-        
-        /* Color definitions for each part */
-        .part-1 {
-            background-color: #E6E6FA; /* Lavender */
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
         }
-        
-        .part-1::before {
-            background-color: #9370DB;
-        }
-        
-        .part-2 {
-            background-color: #FFD700; /* Sunflower Yellow */
-        }
-        
-        .part-2::before {
-            background-color: #FF8C00;
-        }
-        
-        .part-3 {
-            background-color: #87CEEB; /* Robin's Egg Blue */
-        }
-        
-        .part-3::before {
-            background-color: #1E90FF;
-        }
-        
-        .part-4 {
-            background-color: #FFB6C1; /* Blush Pink */
-        }
-        
-        .part-4::before {
-            background-color: #FF69B4;
-        }
-        
-        .part-5 {
-            background-color: #98FB98; /* Sage Green */
-        }
-        
-        .part-5::before {
-            background-color: #228B22;
-        }
-        
-        .part-6 {
-            background-color: #FFDAB9; /* Peach */
-        }
-        
-        .part-6::before {
-            background-color: #FFA07A;
-        }
-        
-        .part-7 {
-            background-color: #DC143C; /* Crimson */
+
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border-radius: 5px;
+            border: 1px solid var(--gray);
+            background: rgba(255, 255, 255, 0.1);
             color: white;
         }
-        
-        .part-7::before {
-            background-color: #8B0000;
+
+        /* Footer - Blue */
+        footer {
+            background: var(--dark);
+            padding: 40px 0 20px;
+            margin-top: 50px;
         }
-        
-        .part-8 {
-            background-color: #FFD700; /* Gold */
-        }
-        
-        .part-8::before {
-            background-color: #B8860B;
-        }
-        
-        .part-9 {
-            background-color: #DDA0DD; /* Plum */
-        }
-        
-        .part-9::before {
-            background-color: #8B008B;
-        }
-        
-        .part-10 {
-            background-color: #F0E68C; /* Khaki */
-        }
-        
-        .part-10::before {
-            background-color: #BDB76B;
-        }
-        
-        .part-11 {
-            background-color: #E0FFFF; /* Light Cyan */
-        }
-        
-        .part-11::before {
-            background-color: #20B2AA;
-        }
-        
-        .part-12 {
-            background-color: #FFF0F5; /* Lavender Blush */
-        }
-        
-        .part-12::before {
-            background-color: #DB7093;
-        }
-        
-        .acknowledgements {
-            padding: 50px 40px;
-            background: linear-gradient(135deg, #fdfcfb 0%, #e2d1c3 100%);
-            border-top: 1px solid #e2d1c3;
-        }
-        
-        .ack-title {
-            font-size: 2rem;
-            margin-bottom: 30px;
-            text-align: center;
-            font-family: 'Playfair Display', serif;
-            color: #5D4037;
-        }
-        
-        .ack-content {
-            font-size: 1.1rem;
-            line-height: 1.8;
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
             margin-bottom: 30px;
         }
-        
-        .special-thanks {
-            background: rgba(255, 255, 255, 0.7);
-            padding: 25px;
+
+        .footer-section h3 {
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: var(--light);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+
+        .responsible-gaming {
+            background: rgba(231, 76, 60, 0.2);
+            padding: 20px;
             border-radius: 10px;
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--gray);
+        }
+
+        .special-thanks {
+            text-align: center;
             margin-top: 20px;
-            border-left: 5px solid #764ba2;
+            padding: 15px;
+            background: rgba(52, 152, 219, 0.2);
+            border-radius: 10px;
         }
-        
-        .signature {
-            text-align: right;
-            margin-top: 40px;
-            font-style: italic;
-            font-size: 1.2rem;
-            color: #5D4037;
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            background: var(--primary);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 5px;
+            box-shadow: var(--shadow);
+            z-index: 1001;
+            display: none;
+            animation: slideIn 0.3s ease-out;
         }
-        
+
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        /* Responsive */
         @media (max-width: 768px) {
-            .book-title {
-                font-size: 2.5rem;
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
             }
             
-            .author-name {
-                font-size: 1.4rem;
+            .nav-links {
+                order: 3;
+                width: 100%;
+                justify-content: center;
+                flex-wrap: wrap;
             }
             
-            .part {
-                padding: 30px 20px;
+            .teams {
+                flex-direction: column;
+                gap: 10px;
             }
             
-            .part-title {
-                font-size: 1.8rem;
+            .team, .team:last-child {
+                justify-content: center;
+                text-align: center;
+            }
+            
+            .aviator-controls {
+                flex-direction: column;
+            }
+            
+            .profile-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .deposit-amounts {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .virtual-games {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            }
+            
+            .bet-options {
+                grid-template-columns: 1fr;
+            }
+            
+            .signature {
+                font-size: 2rem;
+            }
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+        }
+
+        @media (max-width: 992px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .bet-slip {
+                position: static;
             }
         }
     </style>
 </head>
 <body>
-    <div class="background-animation">
-        <div class="floating-hearts" id="hearts-container"></div>
+    <!-- Payment Banner -->
+    <div class="payment-banner">
+        <div class="container">
+            <a href="https://wa.me/254741212845" target="_blank">
+                <i class="fab fa-whatsapp"></i> Contact on WhatsApp: 0741212845 
+                <span class="copy-number" id="copyNumberBtn">
+                    <i class="fas fa-copy"></i> Copy Number
+                </span> | 
+                <i class="fas fa-money-bill-wave"></i> All Payments via Send Money
+            </a>
+        </div>
     </div>
-    
-    <div class="book-container">
-        <div class="book-cover">
-            <div class="author-name">Alexandra Rivers</div>
-            <h1 class="book-title">The Palette of Maybe</h1>
-            <p class="book-subtitle">A story written in the colors of the heart</p>
-            <div class="cover-design">
-                <div class="silhouette"></div>
-            </div>
-        </div>
-        
-        <div class="part part-1">
-            <h2 class="part-title">Part 1: Lavender</h2>
-            <div class="part-color">The colour of twilight and quiet moments</div>
-            <div class="part-content">
-                Elara's world was painted in shades of lavender. The soft hue of twilight that filtered through the window of her small bookbinding shop, "The Gilded Quill," matched the quiet rhythm of her heart. In this sanctuary of scented paper and aged leather, she found comfort in the predictable, in the gentle whisper of pages turning. Yet, in the deepest hours of the night, when the lavender sky darkened to indigo, a soft loneliness would wrap around her, as delicate and persistent as the fragrance of the flowers themselves.
-            </div>
-            <div class="pickup-line" style="border-left-color: #9370DB;">
-                Are you made of lavender? Because every time I'm near you, I feel completely at peace.
-            </div>
-        </div>
-        
-        <div class="part part-2">
-            <h2 class="part-title">Part 2: Sunflower Yellow</h2>
-            <div class="part-color">The colour of sudden, brilliant light</div>
-            <div class="part-content">
-                Leo exploded into her life like a burst of sunflower yellow. It was literal, of course—he rounded the corner with a canvas too wide for the sidewalk, sending a cascade of her carefully stacked books flying. His apology was a flurry of gestures, but it was his smile that disarmed her completely. It was the kind of smile that seemed to generate its own light, warming the cool lavender tones of her existence until they began to glow with hints of gold.
-            </div>
-            <div class="pickup-line" style="border-left-color: #FF8C00;">
-                Are you the sun? Because you light up my world like nobody else.
-            </div>
-        </div>
-        
-        <div class="part part-3">
-            <h2 class="part-title">Part 3: Robin's Egg Blue</h2>
-            <div class="part-color">The colour of new beginnings</div>
-            <div class="part-content">
-                Their first proper conversation was painted in robin's egg blue—the color of a clear spring sky after a long winter. He came to her shop to have a battered sketchbook repaired, and as she worked, they talked. They discovered shared loves: the crispness of new paper, the sound of rain on a tin roof, the mystery of old maps with their faded ink. The air between them felt fresh and clean, filled with the promise of something new and wonderful beginning.
-            </div>
-            <div class="pickup-line" style="border-left-color: #1E90FF;">
-                Is your name Google? Because you have everything I've been searching for.
-            </div>
-        </div>
-        
-        <div class="part part-4">
-            <h2 class="part-title">Part 4: Blush Pink</h2>
-            <div class="part-color">The colour of a first flutter</div>
-            <div class="part-content">
-                The first time their hands accidentally brushed, a blush pink warmth spread across Elara's cheeks. Their walks in the park, their shared laughter over coffee, the way he said her name—it all carried this soft, rosy hue. It was the color of secret smiles exchanged across a room, of a heart learning to beat to a new, more joyful rhythm. It was tender and sweet, the delicate beginning of something truly special.
-            </div>
-            <div class="pickup-line" style="border-left-color: #FF69B4;">
-                Do you have a map? I keep getting lost in your eyes.
-            </div>
-        </div>
-        
-        <div class="part part-5">
-            <h2 class="part-title">Part 5: Sage Green</h2>
-            <div class="part-color">The colour of growth and peace</div>
-            <div class="part-content">
-                As spring turned to summer, their relationship deepened into the steady, nurturing shade of sage green. Leo showed Elara his sun-drenched studio, a chaotic jungle of paints and dreams. In return, she taught him the patient art of bookbinding. They shared stories—the painful ones and the joyful ones—and in the listening, they planted seeds of trust that grew strong roots. It was a peaceful, growing time, where being together felt as natural as breathing.
-            </div>
-            <div class="pickup-line" style="border-left-color: #228B22;">
-                Are you a magician? Because whenever I look at you, everyone else disappears.
-            </div>
-        </div>
-        
-        <div class="part part-6">
-            <h2 class="part-title">Part 6: Peach</h2>
-            <div class="part-color">The colour of soft vulnerability</div>
-            <div class="part-content">
-                The first misunderstanding came, as it often does, from a careless word. Elara retreated, the soft peach of her heart feeling bruised and fragile. But Leo didn't storm or demand. He met her silence with a patience as soft as the fruit itself. He showed her that vulnerability could be a strength, and that an apology didn't always need words—sometimes it was simply shown in staying, in understanding, in the gentle courage of not walking away.
-            </div>
-            <div class="pickup-line" style="border-left-color: #FFA07A;">
-                If you were a vegetable, you'd be a cute-cumber.
-            </div>
-        </div>
-        
-        <div class="part part-7">
-            <h2 class="part-title">Part 7: Crimson</h2>
-            <div class="part-color">The colour of passion and confession</div>
-            <div class="part-content">
-                The sky opened up in a sudden summer downpour, and they ran for cover under the narrow awning of a closed shop. Huddled together, the world reduced to the sound of rain and the space between their heartbeats, he whispered her name. When she turned, the air was charged, painted in brilliant, brave crimson. Their first kiss was not gentle, but passionate—a confession of everything that had been growing between them, finally given voice in the language of touch.
-            </div>
-            <div class="pickup-line" style="border-left-color: #8B0000; color: white;">
-                Do you believe in love at first sight, or should I walk by again?
-            </div>
-        </div>
-        
-        <div class="part part-8">
-            <h2 class="part-title">Part 8: Gold</h2>
-            <div class="part-color">The colour of something precious and real</div>
-            <div class="part-content">
-                In the end, their story wasn't defined by a single color, but by all of them blended together into a radiant, shimmering gold. At a gathering in the park he had transformed with his art, surrounded by friends and the fading light of day, Elara looked at Leo and saw their entire journey. The quiet lavenders, the brilliant yellows, the peaceful greens, and the passionate crimsons—they had all merged to create this moment, this golden hour of their lives, promising a thousand more sunrises to come.
-            </div>
-            <div class="pickup-line" style="border-left-color: #B8860B;">
-                Are you a camera? Because every time I look at you, I smile.
-            </div>
-        </div>
-        
-        <!-- New parts with pickup lines -->
-        <div class="part part-9">
-            <h2 class="part-title">Part 9: Plum</h2>
-            <div class="part-color">The colour of deep connection</div>
-            <div class="part-content">
-                As autumn arrived, their relationship deepened into the rich, complex hue of plum. They began sharing their deepest fears and wildest dreams, discovering layers to each other that had previously been hidden. Elara learned about Leo's childhood spent in his grandmother's garden, where he first fell in love with color. Leo discovered Elara's secret passion for poetry, written in the margins of her favorite books. Their connection grew richer and more profound with each shared secret.
-            </div>
-            <div class="pickup-line" style="border-left-color: #8B008B;">
-                Is your name Wi-fi? Because I'm really feeling a connection.
-            </div>
-        </div>
-        
-        <div class="part part-10">
-            <h2 class="part-title">Part 10: Khaki</h2>
-            <div class="part-color">The colour of comfortable familiarity</div>
-            <div class="part-content">
-                Winter brought with it the warm, earthy tones of khaki—the color of comfortable routines and shared silences. Saturday mornings found them at the farmer's market, hands brushing as they selected vegetables for soup. Evenings were spent reading side by side, the only sound the turning of pages and the crackle of the fireplace. They had reached that beautiful stage where being together required no performance, no pretense—just the simple, grounding comfort of presence.
-            </div>
-            <div class="pickup-line" style="border-left-color: #BDB76B;">
-                Are you a time traveler? Because I can see you in my future.
-            </div>
-        </div>
-        
-        <div class="part part-11">
-            <h2 class="part-title">Part 11: Light Cyan</h2>
-            <div class="part-color">The colour of clarity and understanding</div>
-            <div class="part-content">
-                A misunderstanding about an old photograph threatened to cast shadows over their relationship, but instead brought the clear, clarifying light of cyan. In the space of a difficult conversation, they learned to listen not just to words, but to the spaces between them. They discovered that love wasn't about perfection, but about choosing to understand even when it was hard. The air felt clearer afterward, as if a storm had washed everything clean.
-            </div>
-            <div class="pickup-line" style="border-left-color: #20B2AA;">
-                Do you have a sunburn, or are you always this hot?
-            </div>
-        </div>
-        
-        <div class="part part-12">
-            <h2 class="part-title">Part 12: Lavender Blush</h2>
-            <div class="part-color">The colour of gentle promises</div>
-            <div class="part-content">
-                On a crisp evening with the sky painted in shades of rose and gold, Leo brought Elara to the very spot where they had first collided. There, surrounded by the familiar scent of books and the distant sound of city life, he didn't ask a question but made a promise. A promise of mornings together, of growing old surrounded by colors they would discover together, of a love that would continue to evolve like the most beautiful of palettes. And in her quiet "yes," Elara knew that every color of their story had led to this perfect moment.
-            </div>
-            <div class="pickup-line" style="border-left-color: #DB7093;">
-                If you were a triangle, you'd be acute one.
-            </div>
-        </div>
-        
-        <div class="acknowledgements">
-            <h2 class="ack-title">Acknowledgements</h2>
-            <div class="ack-content">
-                <p>To my first reader, my constant supporter, and the one who believed in Elara and Leo before they were even fully formed—thank you for seeing the potential in these characters and this world when they were just whispers of an idea.</p>
-                
-                <div class="special-thanks">
-                    <p>And a special, heartfelt thanks to all the readers who have allowed these characters into their hearts. Your messages and stories about how Elara and Leo's journey resonated with you have been the greatest reward of this writing process.</p>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-trophy"></i>
+                    <div class="logo-text">BetPro Kenya</div>
+                    <div class="sponsor-badge">Sponsored by TEAM EXPLORE</div>
                 </div>
                 
-                <p class="signature">With all my heart,<br>Alexandra Rivers</p>
+                <div class="nav-links">
+                    <a href="#" class="active">Sports</a>
+                    <a href="#">Live Betting</a>
+                    <a href="#">Casino</a>
+                    <a href="#">Promotions</a>
+                    <a href="#">Results</a>
+                </div>
+                
+                <div class="user-actions">
+                    <div class="balance">
+                        <i class="fas fa-wallet"></i> Balance: <span id="userBalance">KSh 0.00</span>
+                    </div>
+                    <button class="btn btn-secondary" id="loginBtn">Login</button>
+                    <button class="btn btn-primary" id="registerBtn">Register</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container main-content">
+        <!-- Banner -->
+        <div class="banner">
+            <h1>Welcome to BetPro Kenya</h1>
+            <p>Your Ultimate Betting & Casino Platform - Sponsored by TEAM EXPLORE</p>
+            <button class="btn btn-explore">Explore Games</button>
+        </div>
+
+        <!-- Signature Section -->
+        <div class="signature-section">
+            <div class="signature">INNOCENT XD</div>
+            <div class="signature-subtitle">Platform Creator & Developer</div>
+        </div>
+
+        <!-- Player Profile Section -->
+        <div class="profile-section" id="profileSection" style="display: none;">
+            <div class="profile-header">
+                <h2 class="profile-title"><i class="fas fa-user-circle"></i> Player Profile</h2>
+                <button class="btn btn-secondary" id="closeProfile">Close Profile</button>
+            </div>
+            <div class="profile-content">
+                <div class="profile-info">
+                    <h3>Account Information</h3>
+                    <div class="info-item">
+                        <span>Username:</span>
+                        <span id="profileUsername">Player123</span>
+                    </div>
+                    <div class="info-item">
+                        <span>Member Since:</span>
+                        <span id="memberSince">2023</span>
+                    </div>
+                    <div class="info-item">
+                        <span>Total Winnings:</span>
+                        <span id="totalWinnings">KSh 0.00</span>
+                    </div>
+                    <div class="info-item">
+                        <span>Games Played:</span>
+                        <span id="gamesPlayed">0</span>
+                    </div>
+                    <div class="info-item">
+                        <span>Win Rate:</span>
+                        <span id="winRate">0%</span>
+                    </div>
+                </div>
+                <div class="deposit-section">
+                    <h3>Deposit Funds</h3>
+                    <p style="margin-bottom: 15px; color: var(--accent);"><strong>Min: KSh 20 | Max: KSh 10,000</strong></p>
+                    <div class="deposit-methods">
+                        <div class="deposit-method active">
+                            <i class="fas fa-mobile-alt"></i>
+                            <span>M-Pesa</span>
+                        </div>
+                        <div class="deposit-method">
+                            <i class="fas fa-university"></i>
+                            <span>Bank Transfer</span>
+                        </div>
+                    </div>
+                    <div class="deposit-amounts">
+                        <div class="amount-option active">KSh 20</div>
+                        <div class="amount-option">KSh 50</div>
+                        <div class="amount-option">KSh 100</div>
+                        <div class="amount-option">KSh 200</div>
+                        <div class="amount-option">KSh 300</div>
+                        <div class="amount-option">KSh 10,000</div>
+                    </div>
+                    <button class="btn btn-primary" style="width: 100%;" id="depositBtn">Deposit Now</button>
+                    
+                    <!-- Automatic Deposit Section -->
+                    <div class="auto-deposit-section">
+                        <h3><i class="fas fa-robot"></i> Automatic Deposit</h3>
+                        <div class="form-group">
+                            <label for="depositPhone">Phone Number</label>
+                            <input type="tel" id="depositPhone" class="form-control" placeholder="Enter your phone number">
+                        </div>
+                        <div class="form-group">
+                            <label for="depositAmount">Amount (KSh)</label>
+                            <input type="number" id="depositAmount" class="form-control" placeholder="Enter amount" min="20" max="10000">
+                        </div>
+                        <button class="btn btn-explore" style="width: 100%;" id="autoDepositBtn">
+                            <i class="fas fa-bolt"></i> Automatic Deposit
+                        </button>
+                        <p style="margin-top: 10px; font-size: 0.9rem; text-align: center;">
+                            You will receive a prompt on your phone to authorize the payment
+                        </p>
+                    </div>
+                    
+                    <div class="deposit-pitch">
+                        <h4>🚀 Ready to Win Big?</h4>
+                        <p>Deposit now and get a <strong>50% bonus</strong> on your first deposit! Turn KSh 1,000 into KSh 1,500 instantly!</p>
+                    </div>
+                </div>
+                <div class="withdrawal-section">
+                    <h3>Withdraw Funds</h3>
+                    <p style="margin-bottom: 15px; color: var(--accent);"><strong>Minimum Withdrawal: KSh 500</strong></p>
+                    <div class="form-group">
+                        <label for="withdrawAmount">Amount (KSh)</label>
+                        <input type="number" id="withdrawAmount" class="form-control" placeholder="Enter amount" min="500">
+                    </div>
+                    <div class="form-group">
+                        <label for="withdrawMethod">Withdrawal Method</label>
+                        <select id="withdrawMethod" class="form-control">
+                            <option value="mpesa">M-Pesa</option>
+                            <option value="bank">Bank Transfer</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-primary" style="width: 100%;" id="withdrawBtn">Request Withdrawal</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Games Navigation -->
+        <div class="games-nav">
+            <div class="game-tab active">
+                <i class="fas fa-futbol"></i> Football
+            </div>
+            <div class="game-tab">
+                <i class="fas fa-basketball-ball"></i> Basketball
+            </div>
+            <div class="game-tab">
+                <i class="fas fa-dice"></i> Casino
+            </div>
+            <div class="game-tab">
+                <i class="fas fa-rocket"></i> Rocket
+            </div>
+            <div class="game-tab" id="profileTab">
+                <i class="fas fa-user"></i> Profile
+            </div>
+            <div class="game-tab">
+                <i class="fas fa-flag-checkered"></i> Motorsports
+            </div>
+            <div class="game-tab">
+                <i class="fas fa-table"></i> Poker
+            </div>
+            <div class="game-tab">
+                <i class="fas fa-dice-d20"></i> Slots
+            </div>
+        </div>
+
+        <div class="grid">
+            <!-- Left Column - Betting Markets & Games -->
+            <div>
+                <!-- Rocket Game -->
+                <div class="aviator-game">
+                    <h2 class="aviator-title">
+                        <i class="fas fa-rocket"></i> Rocket Game
+                        <span class="spribe-badge">Powered by Spribe</span>
+                    </h2>
+                    <div class="aviator-container">
+                        <div class="aviator-background">
+                            <div class="cloud cloud-1"></div>
+                            <div class="cloud cloud-2"></div>
+                            <div class="cloud cloud-3"></div>
+                        </div>
+                        <div class="rocket" id="rocket">🚀</div>
+                        <div class="money-bag" id="moneyBag">💰</div>
+                        <div class="multiplier" id="multiplier">1.00x</div>
+                        <div class="game-stats">
+                            <p>Place your!</p>
+                            <p>Cash out before it flies away to win big!</p>
+                        </div>
+                    </div>
+                    
+                    <!-- 4 Bet Options -->
+                    <div class="bet-options">
+                        <div class="bet-option active" data-bet="50">KSh 50</div>
+                        <div class="bet-option" data-bet="100">KSh 100</div>
+                        <div class="bet-option" data-bet="200">KSh 200</div>
+                        <div class="bet-option" data-bet="500">KSh 500</div>
+                    </div>
+                    
+                    <div class="aviator-controls">
+                        <input type="number" class="stake-input" placeholder="Or enter custom amount" value="100" min="50" max="10000" id="rocketBet">
+                        <button class="btn btn-primary" id="placeRocketBet">Place Bet</button>
+                        <button class="btn btn-secondary" id="cashOut" disabled>Cash Out</button>
+                        <button class="btn btn-secondary" id="autoCashOut">Auto: 2x</button>
+                    </div>
+                    <div class="auto-controls">
+                        <div class="auto-control" id="autoBetOn">Auto Bet: OFF</div>
+                        <div class="auto-control" id="autoCashOn">Auto Cash: OFF</div>
+                    </div>
+                    <div class="other-players">
+                        <p><i class="fas fa-users"></i> Other players are winning: <strong id="otherPlayersWins">KSh 2,450</strong> in the last 5 minutes</p>
+                    </div>
+                    <div class="bet-history">
+                        <h4>Recent Games</h4>
+                        <div id="betHistory">
+                            <!-- Bet history will be populated here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Virtual Games Section -->
+                <div class="virtual-games">
+                    <div class="virtual-game-card" id="virtualSlot">
+                        <div class="virtual-game-icon">
+                            <i class="fas fa-dice"></i>
+                        </div>
+                        <div class="virtual-game-title">Lucky Slots</div>
+                        <p>Spin to win big jackpots!</p>
+                        <div class="game-lives">
+                            <div class="life"></div>
+                            <div class="life"></div>
+                            <div class="life"></div>
+                        </div>
+                    </div>
+                    <div class="virtual-game-card" id="virtualRoulette">
+                        <div class="virtual-game-icon">
+                            <i class="fas fa-circle"></i>
+                        </div>
+                        <div class="virtual-game-title">Roulette</div>
+                        <p>Classic casino favorite</p>
+                        <div class="game-lives">
+                            <div class="life"></div>
+                            <div class="life"></div>
+                            <div class="life"></div>
+                        </div>
+                    </div>
+                    <div class="virtual-game-card" id="virtualBlackjack">
+                        <div class="virtual-game-icon">
+                            <i class="fas fa-club"></i>
+                        </div>
+                        <div class="virtual-game-title">Blackjack</div>
+                        <p>Beat the dealer to 21</p>
+                        <div class="game-lives">
+                            <div class="life"></div>
+                            <div class="life"></div>
+                            <div class="life"></div>
+                        </div>
+                    </div>
+                    <div class="virtual-game-card" id="virtualPoker">
+                        <div class="virtual-game-icon">
+                            <i class="fas fa-spade"></i>
+                        </div>
+                        <div class="virtual-game-title">Video Poker</div>
+                        <p>Test your poker skills</p>
+                        <div class="game-lives">
+                            <div class="life"></div>
+                            <div class="life"></div>
+                            <div class="life"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Premier League Section -->
+                <div class="markets-section">
+                    <h2 class="section-title">English Premier League</h2>
+                    
+                    <div class="match-card">
+                        <div class="match-header">
+                            <div class="teams">
+                                <div class="team">
+                                    <div class="team-logo">MCI</div>
+                                    <div class="team-name">Manchester City</div>
+                                </div>
+                                <div class="vs">VS</div>
+                                <div class="team">
+                                    <div class="team-name">Liverpool</div>
+                                    <div class="team-logo">LIV</div>
+                                </div>
+                            </div>
+                            <div class="match-time">Today 15:00</div>
+                        </div>
+                        <div class="bet-options">
+                            <div class="bet-option">
+                                <div class="bet-type">1</div>
+                                <div class="odds">2.10</div>
+                            </div>
+                            <div class="bet-option">
+                                <div class="bet-type">X</div>
+                                <div class="odds">3.40</div>
+                            </div>
+                            <div class="bet-option">
+                                <div class="bet-type">2</div>
+                                <div class="odds">3.10</div>
+                            </div>
+                            <div class="bet-option">
+                                <div class="bet-type">Over 2.5</div>
+                                <div class="odds">1.80</div>
+                            </div>
+                            <div class="bet-option">
+                                <div class="bet-type">GG</div>
+                                <div class="odds">1.65</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column - Bet Slip -->
+            <div>
+                <div class="bet-slip">
+                    <h3 class="bet-slip-title">
+                        <i class="fas fa-receipt"></i> Bet Slip
+                    </h3>
+                    <div class="bet-slip-content">
+                        <div class="empty-slip">
+                            <i class="fas fa-shopping-cart" style="font-size: 3rem; margin-bottom: 15px; opacity: 0.5;"></i>
+                            <p>Your bet slip is empty</p>
+                            <p>Select odds to add bets</p>
+                        </div>
+                    </div>
+                    <input type="number" class="stake-input" placeholder="Enter stake amount (KSh)" min="50" value="100">
+                    <div class="potential-win">
+                        Potential Win: <span>KSh 0.00</span>
+                    </div>
+                    <button class="btn btn-primary" style="width: 100%;" disabled>Place Bet</button>
+                </div>
+
+                <!-- Payment Info -->
+                <div class="bet-slip" style="margin-top: 20px; background: rgba(243, 156, 18, 0.2);">
+                    <h3 class="bet-slip-title">
+                        <i class="fas fa-money-bill-wave"></i> Payment Information
+                    </h3>
+                    <div style="text-align: center; padding: 15px;">
+                        <p><i class="fab fa-whatsapp"></i> <strong id="phoneNumber">0741212845</strong></p>
+                        <div style="margin: 10px 0;">
+                            <button class="btn btn-secondary" id="copyPhoneBtn" style="width: 100%;">
+                                <i class="fas fa-copy"></i> Copy Number
+                            </button>
+                        </div>
+                        <p style="margin-top: 10px;">All deposits and withdrawals are processed via WhatsApp</p>
+                        <a href="https://wa.me/254741212845" target="_blank" class="btn btn-primary" style="width: 100%; margin-top: 15px; display: block; text-decoration: none;">
+                            <i class="fab fa-whatsapp"></i> Contact on WhatsApp
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Deposit Incentive -->
+                <div class="bet-slip" style="margin-top: 20px; background: rgba(46, 204, 113, 0.2);">
+                    <h3 class="bet-slip-title">
+                        <i class="fas fa-gift"></i> Special Offer!
+                    </h3>
+                    <div style="text-align: center; padding: 15px;">
+                        <h4 style="color: var(--accent); margin-bottom: 10px;">50% Welcome Bonus!</h4>
+                        <p>Deposit KSh 100 or more and get an extra 50% bonus!</p>
+                        <p style="margin: 10px 0; font-weight: bold;">Turn KSh 1,000 into KSh 1,500 instantly!</p>
+                        <button class="btn btn-primary" style="width: 100%; margin-top: 10px;" id="depositIncentiveBtn">
+                            <i class="fas fa-plus-circle"></i> Deposit Now
+                        </button>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
 
-    <script>
-        // Create floating hearts animation
-        document.addEventListener('DOMContentLoaded', function() {
-            const heartsContainer = document.getElementById('hearts-container');
-            const colors = ['#FFB6C1', '#FF69B4', '#DC143C', '#FFD700', '#9370DB', '#87CEEB'];
+    <!-- Registration Modal -->
+    <div class="modal" id="registerModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Create Account</h3>
+                <button class="close-modal" id="closeRegisterModal">&times;</button>
+            </div>
+            <form id="registerForm">
+                <div class="form-group">
+                    <label for="fullName">Full Name</label>
+                    <input type="text" id="fullName" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm Password</label>
+                    <input type="password" id="confirmPassword" class="form-control" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Register</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Login</h3>
+                <button class="close-modal" id="closeLoginModal">&times;</button>
+            </div>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="loginPhone">Phone Number</label>
+                    <input type="tel" id="loginPhone" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" class="form-control" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>BetPro Kenya</h3>
+                    <p>Premium betting and casino platform with real games and instant payouts.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">How to Bet</a></li>
+                        <li><a href="#">Rules & Regulations</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="https://wa.me/254741212845" target="_blank">Contact Support</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Games</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Sports Betting</a></li>
+                        <li><a href="#">Rocket</a></li>
+                        <li><a href="#">Casino Games</a></li>
+                        <li><a href="#">Live Betting</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Legal</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Terms & Conditions</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Responsible Gaming</a></li>
+                    </ul>
+                </div>
+            </div>
             
-            for (let i = 0; i < 25; i++) {
-                const heart = document.createElement('div');
-                heart.classList.add('heart');
-                
-                // Random properties
-                const size = Math.random() * 20 + 10;
-                const color = colors[Math.floor(Math.random() * colors.length)];
-                const left = Math.random() * 100;
-                const delay = Math.random() * 15;
-                const duration = Math.random() * 10 + 15;
-                
-                heart.style.width = `${size}px`;
-                heart.style.height = `${size}px`;
-                heart.style.background = color;
-                heart.style.left = `${left}vw`;
-                heart.style.animationDelay = `${delay}s`;
-                heart.style.animationDuration = `${duration}s`;
-                
-                heartsContainer.appendChild(heart);
+            <div class="responsible-gaming">
+                <h3><i class="fas fa-exclamation-triangle"></i> Responsible Gaming</h3>
+                <p>Bet responsibly. Set limits and never chase losses. Only gamble with money you can afford to lose. If you think you have a gambling problem, seek help.</p>
+            </div>
+            
+            <div class="special-thanks">
+                <h3>Special Thanks</h3>
+                <p>We extend our gratitude to <strong>Casper xd</strong> and <strong>Mr Smile</strong> for their contributions to our platform!</p>
+            </div>
+            
+            <div class="copyright">
+                &copy; 2025 BetPro Kenya - Created by <span style="color: var(--accent);">INNOCENT XD</span> - Sponsored by TEAM EXPLORE - All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Real functionality for the betting platform
+        document.addEventListener('DOMContentLoaded', function() {
+            // User data
+            let userBalance = 0; // Zero initial balance
+            let isLoggedIn = false;
+            let rocketGameActive = false;
+            let currentMultiplier = 1.0;
+            let multiplierInterval;
+            let currentBet = 0;
+            let autoCashOutMultiplier = 2.0;
+            let autoBetEnabled = false;
+            let autoCashEnabled = false;
+            let betHistory = [];
+            let playerStats = {
+                totalWinnings: 0,
+                gamesPlayed: 0,
+                wins: 0
+            };
+
+            // Virtual games lives
+            let gameLives = {
+                slot: 3,
+                roulette: 3,
+                blackjack: 3,
+                poker: 3
+            };
+
+            // DOM Elements
+            const userBalanceEl = document.getElementById('userBalance');
+            const registerBtn = document.getElementById('registerBtn');
+            const loginBtn = document.getElementById('loginBtn');
+            const registerModal = document.getElementById('registerModal');
+            const loginModal = document.getElementById('loginModal');
+            const closeRegisterModal = document.getElementById('closeRegisterModal');
+            const closeLoginModal = document.getElementById('closeLoginModal');
+            const registerForm = document.getElementById('registerForm');
+            const loginForm = document.getElementById('loginForm');
+            const toast = document.getElementById('toast');
+            const copyNumberBtn = document.getElementById('copyNumberBtn');
+            const copyPhoneBtn = document.getElementById('copyPhoneBtn');
+            const phoneNumberEl = document.getElementById('phoneNumber');
+            const profileSection = document.getElementById('profileSection');
+            const profileTab = document.getElementById('profileTab');
+            const closeProfile = document.getElementById('closeProfile');
+            const depositBtn = document.getElementById('depositBtn');
+            const depositIncentiveBtn = document.getElementById('depositIncentiveBtn');
+            const withdrawBtn = document.getElementById('withdrawBtn');
+            const otherPlayersWins = document.getElementById('otherPlayersWins');
+
+            // Automatic deposit elements
+            const autoDepositBtn = document.getElementById('autoDepositBtn');
+            const depositPhone = document.getElementById('depositPhone');
+            const depositAmount = document.getElementById('depositAmount');
+
+            // Profile elements
+            const profileUsername = document.getElementById('profileUsername');
+            const memberSince = document.getElementById('memberSince');
+            const totalWinnings = document.getElementById('totalWinnings');
+            const gamesPlayed = document.getElementById('gamesPlayed');
+            const winRate = document.getElementById('winRate');
+
+            // Rocket game elements
+            const rocketBet = document.getElementById('rocketBet');
+            const placeRocketBet = document.getElementById('placeRocketBet');
+            const cashOut = document.getElementById('cashOut');
+            const autoCashOutBtn = document.getElementById('autoCashOut');
+            const multiplier = document.getElementById('multiplier');
+            const rocket = document.getElementById('rocket');
+            const moneyBag = document.getElementById('moneyBag');
+            const betHistoryEl = document.getElementById('betHistory');
+            const autoBetOn = document.getElementById('autoBetOn');
+            const autoCashOn = document.getElementById('autoCashOn');
+            const betOptions = document.querySelectorAll('.bet-options .bet-option');
+
+            // Virtual games elements
+            const virtualSlot = document.getElementById('virtualSlot');
+            const virtualRoulette = document.getElementById('virtualRoulette');
+            const virtualBlackjack = document.getElementById('virtualBlackjack');
+            const virtualPoker = document.getElementById('virtualPoker');
+
+            // Bet slip elements
+            const sportsBetOptions = document.querySelectorAll('.markets-section .bet-option');
+            const betSlip = document.querySelector('.bet-slip-content');
+            const stakeInput = document.querySelector('.stake-input');
+            const potentialWin = document.querySelector('.potential-win span');
+            const placeBetBtn = document.querySelector('.bet-slip .btn');
+            
+            let bets = [];
+
+            // Audio element for rocket game
+            const rocketAudio = new Audio('data:audio/wav;base64,UklGRigAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQQAAAAAAA==');
+            rocketAudio.loop = true;
+
+            // Update balance display
+            function updateBalance() {
+                userBalanceEl.textContent = `KSh ${userBalance.toLocaleString()}`;
             }
+
+            // Update player profile
+            function updateProfile() {
+                profileUsername.textContent = 'Player' + Math.floor(Math.random() * 10000);
+                memberSince.textContent = new Date().getFullYear();
+                totalWinnings.textContent = `KSh ${playerStats.totalWinnings.toLocaleString()}`;
+                gamesPlayed.textContent = playerStats.gamesPlayed;
+                const winPercentage = playerStats.gamesPlayed > 0 ? 
+                    Math.round((playerStats.wins / playerStats.gamesPlayed) * 100) : 0;
+                winRate.textContent = `${winPercentage}%`;
+            }
+
+            // Show toast notification
+            function showToast(message, isError = false) {
+                toast.textContent = message;
+                toast.style.background = isError ? 'var(--secondary)' : 'var(--primary)';
+                toast.style.display = 'block';
+                
+                setTimeout(() => {
+                    toast.style.display = 'none';
+                }, 3000);
+            }
+
+            // Copy phone number functionality
+            function copyPhoneNumber() {
+                navigator.clipboard.writeText('0741212845').then(() => {
+                    showToast('Phone number copied to clipboard!');
+                }).catch(err => {
+                    showToast('Failed to copy phone number', true);
+                });
+            }
+
+            // Update other players wins
+            function updateOtherPlayersWins() {
+                const wins = [2450, 3200, 1800, 4100, 2950, 3600];
+                const randomWin = wins[Math.floor(Math.random() * wins.length)];
+                otherPlayersWins.textContent = `KSh ${randomWin.toLocaleString()}`;
+                
+                // Update every 10 seconds
+                setTimeout(updateOtherPlayersWins, 10000);
+            }
+
+            // Update game lives display
+            function updateGameLives() {
+                // Update slot lives
+                const slotLives = virtualSlot.querySelectorAll('.life');
+                slotLives.forEach((life, index) => {
+                    if (index < gameLives.slot) {
+                        life.classList.remove('lost');
+                    } else {
+                        life.classList.add('lost');
+                    }
+                });
+
+                // Update roulette lives
+                const rouletteLives = virtualRoulette.querySelectorAll('.life');
+                rouletteLives.forEach((life, index) => {
+                    if (index < gameLives.roulette) {
+                        life.classList.remove('lost');
+                    } else {
+                        life.classList.add('lost');
+                    }
+                });
+
+                // Update blackjack lives
+                const blackjackLives = virtualBlackjack.querySelectorAll('.life');
+                blackjackLives.forEach((life, index) => {
+                    if (index < gameLives.blackjack) {
+                        life.classList.remove('lost');
+                    } else {
+                        life.classList.add('lost');
+                    }
+                });
+
+                // Update poker lives
+                const pokerLives = virtualPoker.querySelectorAll('.life');
+                pokerLives.forEach((life, index) => {
+                    if (index < gameLives.poker) {
+                        life.classList.remove('lost');
+                    } else {
+                        life.classList.add('lost');
+                    }
+                });
+            }
+
+            // Automatic deposit functionality
+            autoDepositBtn.addEventListener('click', function() {
+                const phone = depositPhone.value.trim();
+                const amount = parseFloat(depositAmount.value) || 0;
+                
+                if (!phone) {
+                    showToast('Please enter your phone number', true);
+                    return;
+                }
+                
+                if (amount < 20) {
+                    showToast('Minimum deposit is KSh 20', true);
+                    return;
+                }
+                
+                if (amount > 10000) {
+                    showToast('Maximum deposit is KSh 10,000', true);
+                    return;
+                }
+                
+                // Simulate sending payment request
+                showToast(`Payment request sent to ${phone}. Check your phone to authorize KSh ${amount} payment.`);
+                
+                // Simulate successful payment after 3 seconds
+                setTimeout(() => {
+                    userBalance += amount;
+                    updateBalance();
+                    showToast(`Success! KSh ${amount} deposited to your account.`);
+                    
+                    // Add 50% bonus for first deposit
+                    if (playerStats.gamesPlayed === 0) {
+                        const bonus = amount * 0.5;
+                        userBalance += bonus;
+                        updateBalance();
+                        showToast(`🎉 Welcome bonus! You received KSh ${bonus} extra!`);
+                    }
+                }, 3000);
+            });
+
+            // Start Rocket game with random multiplier between 1.00 and 100.00
+            function startRocketGame() {
+                if (rocketGameActive) return;
+                
+                rocketGameActive = true;
+                placeRocketBet.disabled = true;
+                cashOut.disabled = false;
+                currentMultiplier = 1.0;
+                multiplier.textContent = currentMultiplier.toFixed(2) + 'x';
+                rocket.style.transform = 'translateY(0) rotate(45deg)';
+                moneyBag.style.opacity = '0';
+                
+                // Play rocket audio
+                rocketAudio.play().catch(e => console.log("Audio play failed:", e));
+                
+                // Start the multiplier increase
+                multiplierInterval = setInterval(function() {
+                    // Random multiplier increase between 0.01 and 0.05
+                    const increase = 0.01 + (Math.random() * 0.04);
+                    currentMultiplier += increase;
+                    multiplier.textContent = currentMultiplier.toFixed(2) + 'x';
+                    
+                    // Move rocket up with flying animation - up to 100x
+                    const translateY = Math.min((currentMultiplier - 1) * 1.5, 150);
+                    const translateX = Math.sin(currentMultiplier * 0.5) * 20; // Side-to-side movement
+                    rocket.style.transform = `translateY(-${translateY}%) translateX(${translateX}px) rotate(45deg)`;
+                    
+                    // Auto cash out if enabled
+                    if (autoCashEnabled && autoCashOutMultiplier > 0 && currentMultiplier >= autoCashOutMultiplier) {
+                        endRocketGame(true);
+                    }
+                    
+                    // Random crash point between 1.2x and 100x
+                    const crashPoint = 1.2 + Math.random() * 98.8;
+                    
+                    if (currentMultiplier >= crashPoint) {
+                        endRocketGame(false);
+                    }
+                }, 100);
+            }
+            
+            function endRocketGame(didCashOut) {
+                clearInterval(multiplierInterval);
+                rocketGameActive = false;
+                placeRocketBet.disabled = false;
+                cashOut.disabled = true;
+                
+                // Stop rocket audio
+                rocketAudio.pause();
+                rocketAudio.currentTime = 0;
+                
+                const winAmount = didCashOut ? (currentBet * currentMultiplier) : 0;
+                
+                // Add winnings to balance
+                userBalance += winAmount;
+                updateBalance();
+                
+                // Update player stats
+                playerStats.gamesPlayed++;
+                if (didCashOut) {
+                    playerStats.wins++;
+                    playerStats.totalWinnings += winAmount - currentBet;
+                }
+                updateProfile();
+                
+                // Add to bet history
+                const historyItem = {
+                    multiplier: currentMultiplier.toFixed(2),
+                    bet: currentBet,
+                    win: winAmount,
+                    cashedOut: didCashOut,
+                    timestamp: new Date().toLocaleTimeString()
+                };
+                
+                betHistory.unshift(historyItem);
+                updateBetHistory();
+                
+                if (didCashOut) {
+                    showToast(`Congratulations! You cashed out at ${currentMultiplier.toFixed(2)}x and won KSh ${winAmount.toLocaleString()}!`);
+                } else {
+                    showToast(`The rocket flew away at ${currentMultiplier.toFixed(2)}x! Better luck next time.`);
+                }
+                
+                // Reset multiplier and return rocket to start
+                currentMultiplier = 1.0;
+                multiplier.textContent = currentMultiplier.toFixed(2) + 'x';
+                
+                // Animate rocket return to start
+                rocket.style.transition = 'transform 1s ease-in-out';
+                rocket.style.transform = 'translateY(0) translateX(0) rotate(45deg)';
+                
+                setTimeout(() => {
+                    rocket.style.transition = 'transform 0.5s ease-out';
+                }, 1000);
+                
+                currentBet = 0;
+                
+                // Auto bet if enabled
+                if (autoBetEnabled && !rocketGameActive) {
+                    setTimeout(() => {
+                        if (autoBetEnabled && !rocketGameActive) {
+                            const betAmount = parseFloat(rocketBet.value) || 0;
+                            if (betAmount >= 50 && betAmount <= 10000 && betAmount <= userBalance) {
+                                userBalance -= betAmount;
+                                updateBalance();
+                                currentBet = betAmount;
+                                startRocketGame();
+                            }
+                        }
+                    }, 5000);
+                }
+            }
+
+            // Auto play Rocket game (background games)
+            function startAutoRocket() {
+                if (rocketGameActive) return;
+                
+                const autoMultiplier = 1.0;
+                let autoInterval = setInterval(function() {
+                    // Random multiplier increase between 0.01 and 0.05
+                    const increase = 0.01 + (Math.random() * 0.04);
+                    autoMultiplier += increase;
+                    
+                    // Random crash point between 1.2x and 100x
+                    const crashPoint = 1.2 + Math.random() * 98.8;
+                    
+                    if (autoMultiplier >= crashPoint) {
+                        clearInterval(autoInterval);
+                        // Start a new auto game after a delay
+                        setTimeout(startAutoRocket, Math.random() * 5000 + 2000);
+                    }
+                }, 100);
+            }
+
+            // Modal functionality
+            registerBtn.addEventListener('click', () => {
+                registerModal.style.display = 'flex';
+            });
+
+            loginBtn.addEventListener('click', () => {
+                loginModal.style.display = 'flex';
+            });
+
+            closeRegisterModal.addEventListener('click', () => {
+                registerModal.style.display = 'none';
+            });
+
+            closeLoginModal.addEventListener('click', () => {
+                loginModal.style.display = 'none';
+            });
+
+            // Profile functionality
+            profileTab.addEventListener('click', () => {
+                if (!isLoggedIn) {
+                    showToast('Please login to view your profile', true);
+                    return;
+                }
+                profileSection.style.display = 'block';
+                updateProfile();
+            });
+
+            closeProfile.addEventListener('click', () => {
+                profileSection.style.display = 'none';
+            });
+
+            // Deposit functionality
+            depositBtn.addEventListener('click', () => {
+                showToast('Contact 0741212845 on WhatsApp to deposit funds');
+            });
+
+            depositIncentiveBtn.addEventListener('click', () => {
+                showToast('🚀 Special Offer! Deposit KSh 1,000+ and get 50% bonus! Contact 0741212845 on WhatsApp now!');
+            });
+
+            // Withdrawal functionality
+            withdrawBtn.addEventListener('click', () => {
+                const withdrawAmount = parseFloat(document.getElementById('withdrawAmount').value) || 0;
+                const withdrawMethod = document.getElementById('withdrawMethod').value;
+                
+                if (withdrawAmount < 500) {
+                    showToast('Minimum withdrawal amount is KSh 500', true);
+                    return;
+                }
+                
+                if (withdrawAmount > userBalance) {
+                    showToast('Insufficient balance for withdrawal', true);
+                    return;
+                }
+                
+                showToast(`Withdrawal request of KSh ${withdrawAmount.toLocaleString()} via ${withdrawMethod.toUpperCase()} submitted. Contact 0741212845 on WhatsApp to complete.`);
+                
+                // In a real app, this would process the withdrawal
+                userBalance -= withdrawAmount;
+                updateBalance();
+            });
+
+            // Deposit method selection
+            document.querySelectorAll('.deposit-method').forEach(method => {
+                method.addEventListener('click', function() {
+                    document.querySelectorAll('.deposit-method').forEach(m => m.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+
+            // Deposit amount selection
+            document.querySelectorAll('.amount-option').forEach(option => {
+                option.addEventListener('click', function() {
+                    document.querySelectorAll('.amount-option').forEach(o => o.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+
+            // Close modals when clicking outside
+            window.addEventListener('click', (e) => {
+                if (e.target === registerModal) {
+                    registerModal.style.display = 'none';
+                }
+                if (e.target === loginModal) {
+                    loginModal.style.display = 'none';
+                }
+            });
+
+            // Registration form
+            registerForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                const fullName = document.getElementById('fullName').value;
+                const phone = document.getElementById('phone').value;
+                const email = document.getElementById('email').value;
+                const password = document.getElementById('password').value;
+                const confirmPassword = document.getElementById('confirmPassword').value;
+                
+                if (password !== confirmPassword) {
+                    showToast('Passwords do not match!', true);
+                    return;
+                }
+                
+                // In a real app, this would send to backend
+                showToast(`Account created for ${fullName}!`);
+                registerModal.style.display = 'none';
+                registerForm.reset();
+                
+                // Auto login after registration
+                isLoggedIn = true;
+                loginBtn.textContent = 'Logout';
+                registerBtn.style.display = 'none';
+                updateProfile();
+            });
+
+            // Login form
+            loginForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                const phone = document.getElementById('loginPhone').value;
+                const password = document.getElementById('loginPassword').value;
+                
+                // In a real app, this would verify with backend
+                if (phone && password) {
+                    showToast('Login successful!');
+                    loginModal.style.display = 'none';
+                    loginForm.reset();
+                    
+                    isLoggedIn = true;
+                    loginBtn.textContent = 'Logout';
+                    registerBtn.style.display = 'none';
+                    updateProfile();
+                } else {
+                    showToast('Please enter phone and password', true);
+                }
+            });
+
+            // Logout functionality
+            loginBtn.addEventListener('click', function() {
+                if (isLoggedIn) {
+                    isLoggedIn = false;
+                    loginBtn.textContent = 'Login';
+                    registerBtn.style.display = 'block';
+                    profileSection.style.display = 'none';
+                    showToast('Logged out successfully');
+                }
+            });
+
+            // Copy phone number buttons
+            copyNumberBtn.addEventListener('click', copyPhoneNumber);
+            copyPhoneBtn.addEventListener('click', copyPhoneNumber);
+
+            // Rocket game bet options
+            betOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    // Remove active class from all options
+                    betOptions.forEach(opt => opt.classList.remove('active'));
+                    // Add active class to clicked option
+                    this.classList.add('active');
+                    // Set the bet amount
+                    const betAmount = parseInt(this.getAttribute('data-bet'));
+                    rocketBet.value = betAmount;
+                });
+            });
+
+            // Rocket game functionality
+            placeRocketBet.addEventListener('click', function() {
+                if (!isLoggedIn) {
+                    showToast('Please login to play', true);
+                    return;
+                }
+                
+                const betAmount = parseFloat(rocketBet.value) || 0;
+                if (betAmount < 50) {
+                    showToast('Minimum bet is KSh 50', true);
+                    return;
+                }
+                
+                if (betAmount > 10000) {
+                    showToast('Maximum bet is KSh 10,000', true);
+                    return;
+                }
+                
+                if (betAmount > userBalance) {
+                    showToast('Insufficient balance', true);
+                    return;
+                }
+                
+                if (rocketGameActive) {
+                    showToast('Rocket game is already in progress!', true);
+                    return;
+                }
+                
+                // Deduct bet amount from balance
+                userBalance -= betAmount;
+                updateBalance();
+                currentBet = betAmount;
+                
+                startRocketGame();
+            });
+            
+            cashOut.addEventListener('click', function() {
+                if (rocketGameActive) {
+                    // Show money bag animation
+                    moneyBag.style.opacity = '1';
+                    moneyBag.style.top = '0';
+                    moneyBag.style.transform = 'translateY(0)';
+                    
+                    setTimeout(() => {
+                        moneyBag.style.transform = 'translateY(100px)';
+                        moneyBag.style.opacity = '0';
+                    }, 500);
+                    
+                    setTimeout(() => {
+                        endRocketGame(true);
+                    }, 800);
+                }
+            });
+            
+            autoCashOutBtn.addEventListener('click', function() {
+                if (autoCashOutMultiplier === 2.0) {
+                    autoCashOutMultiplier = 5.0;
+                    autoCashOutBtn.textContent = 'Auto: 5x';
+                } else if (autoCashOutMultiplier === 5.0) {
+                    autoCashOutMultiplier = 10.0;
+                    autoCashOutBtn.textContent = 'Auto: 10x';
+                } else {
+                    autoCashOutMultiplier = 2.0;
+                    autoCashOutBtn.textContent = 'Auto: 2x';
+                }
+            });
+
+            // Auto bet toggle
+            autoBetOn.addEventListener('click', function() {
+                autoBetEnabled = !autoBetEnabled;
+                if (autoBetEnabled) {
+                    this.classList.add('active');
+                    this.textContent = 'Auto Bet: ON';
+                    showToast('Auto Bet enabled');
+                } else {
+                    this.classList.remove('active');
+                    this.textContent = 'Auto Bet: OFF';
+                    showToast('Auto Bet disabled');
+                }
+            });
+
+            // Auto cash toggle
+            autoCashOn.addEventListener('click', function() {
+                autoCashEnabled = !autoCashEnabled;
+                if (autoCashEnabled) {
+                    this.classList.add('active');
+                    this.textContent = 'Auto Cash: ON';
+                    showToast('Auto Cash enabled');
+                } else {
+                    this.classList.remove('active');
+                    this.textContent = 'Auto Cash: OFF';
+                    showToast('Auto Cash disabled');
+                }
+            });
+            
+            function updateBetHistory() {
+                betHistoryEl.innerHTML = '';
+                
+                // Show only last 5 bets
+                const recentBets = betHistory.slice(0, 5);
+                
+                recentBets.forEach(bet => {
+                    const item = document.createElement('div');
+                    item.className = 'bet-history-item';
+                    
+                    const resultClass = bet.cashedOut ? 'style="color: var(--primary)"' : 'style="color: var(--secondary)"';
+                    const resultText = bet.cashedOut ? 'CASH OUT' : 'CRASHED';
+                    
+                    item.innerHTML = `
+                        <div>${bet.timestamp}</div>
+                        <div ${resultClass}>${bet.multiplier}x (${resultText})</div>
+                    `;
+                    
+                    betHistoryEl.appendChild(item);
+                });
+            }
+
+            // Virtual games functionality
+            virtualSlot.addEventListener('click', function() {
+                if (!isLoggedIn) {
+                    showToast('Please login to play virtual games', true);
+                    return;
+                }
+                
+                if (gameLives.slot > 0) {
+                    gameLives.slot--;
+                    updateGameLives();
+                    
+                    // Simulate game outcome
+                    const win = Math.random() > 0.6;
+                    if (win) {
+                        const winAmount = Math.floor(Math.random() * 500) + 100;
+                        userBalance += winAmount;
+                        updateBalance();
+                        showToast(`Congratulations! You won KSh ${winAmount} on Lucky Slots!`);
+                    } else {
+                        showToast('Better luck next time on Lucky Slots!');
+                    }
+                    
+                    if (gameLives.slot === 0) {
+                        showToast('You\'ve used all your Lucky Slots lives! Lives will reset in 24 hours.');
+                    }
+                } else {
+                    showToast('No lives remaining for Lucky Slots!', true);
+                }
+            });
+
+            virtualRoulette.addEventListener('click', function() {
+                if (!isLoggedIn) {
+                    showToast('Please login to play virtual games', true);
+                    return;
+                }
+                
+                if (gameLives.roulette > 0) {
+                    gameLives.roulette--;
+                    updateGameLives();
+                    
+                    // Simulate game outcome
+                    const win = Math.random() > 0.5;
+                    if (win) {
+                        const winAmount = Math.floor(Math.random() * 400) + 50;
+                        userBalance += winAmount;
+                        updateBalance();
+                        showToast(`Congratulations! You won KSh ${winAmount} on Roulette!`);
+                    } else {
+                        showToast('Better luck next time on Roulette!');
+                    }
+                    
+                    if (gameLives.roulette === 0) {
+                        showToast('You\'ve used all your Roulette lives! Lives will reset in 24 hours.');
+                    }
+                } else {
+                    showToast('No lives remaining for Roulette!', true);
+                }
+            });
+
+            virtualBlackjack.addEventListener('click', function() {
+                if (!isLoggedIn) {
+                    showToast('Please login to play virtual games', true);
+                    return;
+                }
+                
+                if (gameLives.blackjack > 0) {
+                    gameLives.blackjack--;
+                    updateGameLives();
+                    
+                    // Simulate game outcome
+                    const win = Math.random() > 0.55;
+                    if (win) {
+                        const winAmount = Math.floor(Math.random() * 600) + 150;
+                        userBalance += winAmount;
+                        updateBalance();
+                        showToast(`Congratulations! You won KSh ${winAmount} on Blackjack!`);
+                    } else {
+                        showToast('Better luck next time on Blackjack!');
+                    }
+                    
+                    if (gameLives.blackjack === 0) {
+                        showToast('You\'ve used all your Blackjack lives! Lives will reset in 24 hours.');
+                    }
+                } else {
+                    showToast('No lives remaining for Blackjack!', true);
+                }
+            });
+
+            virtualPoker.addEventListener('click', function() {
+                if (!isLoggedIn) {
+                    showToast('Please login to play virtual games', true);
+                    return;
+                }
+                
+                if (gameLives.poker > 0) {
+                    gameLives.poker--;
+                    updateGameLives();
+                    
+                    // Simulate game outcome
+                    const win = Math.random() > 0.65;
+                    if (win) {
+                        const winAmount = Math.floor(Math.random() * 800) + 200;
+                        userBalance += winAmount;
+                        updateBalance();
+                        showToast(`Congratulations! You won KSh ${winAmount} on Video Poker!`);
+                    } else {
+                        showToast('Better luck next time on Video Poker!');
+                    }
+                    
+                    if (gameLives.poker === 0) {
+                        showToast('You\'ve used all your Video Poker lives! Lives will reset in 24 hours.');
+                    }
+                } else {
+                    showToast('No lives remaining for Video Poker!', true);
+                }
+            });
+
+            // Initialize the page
+            updateBalance();
+            updateOtherPlayersWins();
+            updateGameLives();
+            updateBetHistory();
+            
+            // Start auto rocket games in background
+            startAutoRocket();
         });
     </script>
 </body>
